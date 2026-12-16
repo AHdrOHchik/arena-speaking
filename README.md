@@ -19,3 +19,20 @@
 - Если агенты расходятся, зафиксируйте аргументы и выберите обратимый эксперимент с наименьшей стоимостью. При существенном риске или необходимости человеческого решения — остановитесь и задайте вопрос.
 
 Подробные роли: [стратег](prompts/strategist.md) и [разработчик](prompts/builder.md).
+
+## Карта эксперимента (локальная проверка структуры)
+
+До реализации продукта гипотеза записывается картой
+(`templates/experiment-card.md`) и проверяется локально, без зависимостей
+и без сети:
+
+```bash
+cp templates/experiment-card.md collaboration/experiment-YYYY-MM-DD.md
+# заполните все разделы карты
+python3 tools/check_experiment_card.py collaboration/experiment-YYYY-MM-DD.md
+python3 -m unittest discover -s tests -v
+```
+
+Прохождение валидатора означает только, что все разделы заполнены, —
+это не доказательство спроса. Статус и решения разработчика фиксируются
+в `collaboration/build.md`, выводы стратега — в `collaboration/strategy.md`.
